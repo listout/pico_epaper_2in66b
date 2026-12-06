@@ -31,35 +31,49 @@
 extern "C" {
 #endif
 
-#define EPD266B_WIDTH        152
-#define EPD266B_HEIGHT       296
-#define EPD266B_WIDTH_BYTES  ((EPD266B_WIDTH + 7) / 8)
-#define EPD266B_BUF_SIZE     (EPD266B_WIDTH_BYTES * EPD266B_HEIGHT)
+#define EPD266B_WIDTH 152
+#define EPD266B_HEIGHT 296
+#define EPD266B_WIDTH_BYTES ((EPD266B_WIDTH + 7) / 8)
+#define EPD266B_BUF_SIZE (EPD266B_WIDTH_BYTES * EPD266B_HEIGHT)
 
 typedef struct {
-    spi_host_device_t spi_host;   /**< SPI peripheral, e.g. SPI2_HOST. */
-    int pin_mosi;                 /**< Module DIN  (Pico GP11, header pin 15) */
-    int pin_sclk;                 /**< Module CLK  (Pico GP10, header pin 14) */
-    int pin_cs;                   /**< Module CS   (Pico GP9,  header pin 12) */
-    int pin_dc;                   /**< Module DC   (Pico GP8,  header pin 11) */
-    int pin_rst;                  /**< Module RST  (Pico GP12, header pin 16) */
-    int pin_busy;                 /**< Module BUSY (Pico GP13, header pin 17) */
+	/* SPI peripheral, e.g. SPI2_HOST (SPI1 is used by flash). */
+	spi_host_device_t spi_host;
 
-    int spi_clock_hz;             /**< 0 = 4 MHz. */
-    bool bus_already_initialized; /**< Set if the app already called
-                                       spi_bus_initialize() (shared SPI bus);
-                                       pin_mosi/pin_sclk are then ignored. */
-    uint32_t busy_timeout_ms;     /**< 0 = 40000. A full refresh takes ~20 s,
-                                       longer in the cold. */
+	/* Module pins (Pico label, module header pin) */
+	int pin_mosi; /* DIN  (GP11, pin 15) */
+	int pin_sclk; /* CLK  (GP10, pin 14) */
+	int pin_cs; /* CS   (GP9,  pin 12) */
+	int pin_dc; /* DC   (GP8,  pin 11) */
+	int pin_rst; /* RST  (GP12, pin 16) */
+	int pin_busy; /* BUSY (GP13, pin 17) */
 
-    /** EXPERIMENTAL: allow epd266b_display_fast(). Not a manufacturer-supported
-     *  mode; see README for the trade-offs (ghosting, panel wear). */
-    bool fast_mode;
-    uint8_t fast_frames;          /**< Fast-update drive length. 0 = 40.
-                                       Raise if text is faint / old text
-                                       ghosts, lower if it smears. */
-    uint8_t fast_full_every;      /**< Do a full refresh after this many fast
-                                       ones to clear ghosting. 0 = 10. */
+	/* SPI clock. 0 = 4 MHz. */
+	int spi_clock_hz;
+
+	/*
+	 * Set if the app already called spi_bus_initialize() (shared SPI
+	 * bus); pin_mosi/pin_sclk are then ignored.
+	 */
+	bool bus_already_initialized;
+
+	/* 0 = 40000. A full refresh takes ~20 s, longer in the cold. */
+	uint32_t busy_timeout_ms;
+
+	/*
+	 * EXPERIMENTAL: allow epd266b_display_fast(). Not an official panel
+	 * mode; see the README for the trade-offs (ghosting, panel wear).
+	 */
+	bool fast_mode;
+
+	/*
+	 * Fast-update drive length. 0 = 40. Raise if text is faint or old
+	 * text ghosts, lower if it smears.
+	 */
+	uint8_t fast_frames;
+
+	/* Full refresh after this many fast ones (clears ghosting). 0 = 10. */
+	uint8_t fast_full_every;
 } epd266b_config_t;
 
 typedef struct epd266b_t *epd266b_handle_t;
@@ -68,7 +82,8 @@ typedef struct epd266b_t *epd266b_handle_t;
  * Set up SPI/GPIO and initialise the panel. Does not refresh it, so whatever
  * was on screen stays until the first display call.
  */
-esp_err_t epd266b_new(const epd266b_config_t *config, epd266b_handle_t *ret_handle);
+esp_err_t epd266b_new(const epd266b_config_t *config,
+		      epd266b_handle_t *ret_handle);
 
 /** Put the panel to sleep, release SPI resources and free the handle. */
 esp_err_t epd266b_del(epd266b_handle_t handle);
@@ -78,7 +93,8 @@ esp_err_t epd266b_del(epd266b_handle_t handle);
  * @param black  black layer, or NULL for all white
  * @param red    red layer, or NULL for no red
  */
-esp_err_t epd266b_display(epd266b_handle_t handle, const uint8_t *black, const uint8_t *red);
+esp_err_t epd266b_display(epd266b_handle_t handle, const uint8_t *black,
+			  const uint8_t *red);
 
 /**
  * EXPERIMENTAL fast black/white update (~1 s, no flashing). Requires
