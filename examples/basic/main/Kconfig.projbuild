@@ -1,0 +1,44 @@
+menu "Example: Pico-ePaper-2.66-B wiring"
+
+    config EXAMPLE_PIN_MOSI
+        int "DIN (MOSI) GPIO - module pin 15 / GP11"
+        default 23 if IDF_TARGET_ESP32
+        default 18 if IDF_TARGET_ESP32C6
+        default 11 if IDF_TARGET_ESP32S3
+        default 7
+
+    config EXAMPLE_PIN_SCLK
+        int "CLK (SCLK) GPIO - module pin 14 / GP10"
+        default 18 if IDF_TARGET_ESP32
+        default 19 if IDF_TARGET_ESP32C6
+        default 12 if IDF_TARGET_ESP32S3
+        default 6
+
+    config EXAMPLE_PIN_CS
+        int "CS GPIO - module pin 12 / GP9"
+        default 5 if IDF_TARGET_ESP32
+        default 20 if IDF_TARGET_ESP32C6
+        default 10
+
+    config EXAMPLE_PIN_DC
+        int "DC GPIO - module pin 11 / GP8"
+        default 17 if IDF_TARGET_ESP32
+        default 21 if IDF_TARGET_ESP32C6
+        default 9 if IDF_TARGET_ESP32S3
+        default 4
+
+    config EXAMPLE_PIN_RST
+        int "RST GPIO - module pin 16 / GP12"
+        default 16 if IDF_TARGET_ESP32
+        default 22 if IDF_TARGET_ESP32C6
+        default 8 if IDF_TARGET_ESP32S3
+        default 3
+
+    config EXAMPLE_PIN_BUSY
+        int "BUSY GPIO - module pin 17 / GP13"
+        default 4 if IDF_TARGET_ESP32
+        default 23 if IDF_TARGET_ESP32C6
+        default 7 if IDF_TARGET_ESP32S3
+        default 2
+
+endmenu

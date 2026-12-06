@@ -1,0 +1,17 @@
+version: "1.0.0"
+description: "Driver for the Waveshare Pico-ePaper-2.66-B (2.66\", 152x296, black/white/red, SSD1680) e-paper module"
+license: "MIT"
+url: "https://github.com/listout/pico_epaper_2in66b"
+tags:
+  - epaper
+  - eink
+  - display
+  - ssd1680
+  - waveshare
+dependencies:
+  idf: ">=5.3"
+files:
+  exclude:
+    - "examples/**/build/**"
+    - "examples/**/sdkconfig"
+    - "examples/**/sdkconfig.old"

@@ -1,0 +1,3 @@
+# Newer ESP-IDF bootloaders can exceed the space before the default 0x8000
+# partition table offset on some targets; move the table up a little.
+CONFIG_PARTITION_TABLE_OFFSET=0x9000

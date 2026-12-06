@@ -1,0 +1,6 @@
+dependencies:
+  pico_epaper_2in66b:
+    # Uses the driver from this repository. In your own project, replace
+    # override_path with:  git: https://github.com/listout/pico_epaper_2in66b.git
+    version: "*"
+    override_path: "../../../"
